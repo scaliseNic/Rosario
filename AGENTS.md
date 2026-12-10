@@ -15,8 +15,9 @@ A mobile-first, 100% client-side Progressive Web App (PWA) for praying the Catho
 - `src/hooks/useRosarySession.ts`: Manages current step index, selected Mystery set (defaulting to today's day of week), language (`en` | `es`), font size, and `localStorage` session recovery.
 - `src/components/`: Small, focused UI components (`TopBar`, `MysteryHeader`, `PrayerCard`, `BeadTracker`, `BottomControls`).
 
-## Quality & Guardrails
+## Quality, Git & Guardrails
 - Keep every file concise and modular (< 200 lines per file).
 - Use authentic, complete traditional Catholic prayer texts in both English and Spanish (do not abbreviate with placeholders or "...").
 - Prioritize large touch targets (minimum 48px height) and readable typography.
 - Always run `npm run build` (which runs TypeScript type-checking and Vite bundling) after code changes to verify there are zero errors.
+- **Milestone Scope & Git:** Only implement the single requested milestone per session. Do not modify `.gitignore` to remove `node_modules/` or `dist/`. Do not run `git commit` automatically unless explicitly asked—instead, leave a clean working tree with a passing `npm run build` and summarize the changed files so the user can inspect and commit the milestone.
