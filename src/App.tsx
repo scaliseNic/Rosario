@@ -1,13 +1,70 @@
-function App() {
-  return (
-    <div className="min-h-screen bg-blue-50 flex items-center justify-center">
-      <div className="text-center p-6">
-        <h1 className="text-3xl font-bold text-blue-900 mb-2">Rosary / Rosario</h1>
-        <p className="text-blue-700">Bilingual Catholic Rosary PWA</p>
-        <p className="text-sm text-blue-600 mt-4">Milestone 1: Scaffold complete</p>
-      </div>
-    </div>
-  )
-}
+import { useRosarySession } from './hooks/useRosarySession';
+import { TopBar } from './components/TopBar';
+import { MysteryHeader } from './components/MysteryHeader';
+import { PrayerCard } from './components/PrayerCard';
+import { BeadTracker } from './components/BeadTracker';
+import { BottomControls } from './components/BottomControls';
 
-export default App
+export default function App() {
+  const {
+    steps,
+    stepIndex,
+    currentStep,
+    totalSteps,
+    mysterySetId,
+    language,
+    fontSize,
+    theme,
+    next,
+    prev,
+    reset,
+    setMysterySet,
+    toggleLanguage,
+    toggleFontSize,
+    toggleTheme,
+  } = useRosarySession();
+
+  return (
+    <div
+      className={`flex flex-col h-[100dvh] overflow-hidden ${
+        theme === 'dark' ? 'dark' : ''
+      }`}
+    >
+      <TopBar
+        language={language}
+        onToggleLanguage={toggleLanguage}
+        fontSize={fontSize}
+        onToggleFontSize={toggleFontSize}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        mysterySetId={mysterySetId}
+        onSelectMysterySet={setMysterySet}
+      />
+      <MysteryHeader
+        mysterySetId={mysterySetId}
+        currentStep={currentStep}
+        language={language}
+      />
+      <PrayerCard
+        currentStep={currentStep}
+        language={language}
+        fontSize={fontSize}
+      />
+      <BeadTracker
+        steps={steps}
+        currentStep={currentStep}
+        stepIndex={stepIndex}
+        totalSteps={totalSteps}
+        language={language}
+      />
+      <BottomControls
+        onPrev={prev}
+        onNext={next}
+        onReset={reset}
+        isFirstStep={stepIndex === 0}
+        isLastStep={stepIndex === totalSteps - 1}
+        language={language}
+      />
+    </div>
+  );
+}

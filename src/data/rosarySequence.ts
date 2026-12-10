@@ -157,4 +157,5 @@ export function buildRosarySequence(mysterySetId: MysterySetId): RosaryStep[] {
   return steps.map((step, i) => ({ ...step, index: i }));
 }
 
-export const TOTAL_STEPS = 61;
+// 6 opening prayers + 5 decades x 13 steps + 2 closing prayers = 73.
+export const TOTAL_STEPS = 73;
