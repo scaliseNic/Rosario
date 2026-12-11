@@ -20,3 +20,28 @@ body {
   min-width: 320px;
   min-height: 100vh;
 }
+
+/*
+ * Semantic color tokens, stored as RGB channel triples so Tailwind can
+ * apply opacity modifiers (e.g. border-accent/40). The `.dark` class is
+ * toggled on the app root by App.tsx.
+ */
+:root {
+  --color-accent: 217 119 6; /* amber-600 */
+  --color-accent-text: 255 255 255;
+  --color-surface: 255 255 255;
+  --color-surface-alt: 241 245 249; /* slate-100 */
+  --color-border: 226 232 240; /* slate-200 */
+  --color-text-primary: 15 23 42; /* slate-900 */
+  --color-text-secondary: 100 116 139; /* slate-500 */
+}
+
+.dark {
+  --color-accent: 251 191 36; /* amber-400 */
+  --color-accent-text: 24 24 27; /* zinc-900 */
+  --color-surface: 15 23 42; /* slate-900 */
+  --color-surface-alt: 30 41 59; /* slate-800 */
+  --color-border: 51 65 85; /* slate-700 */
+  --color-text-primary: 241 245 249; /* slate-100 */
+  --color-text-secondary: 148 163 184; /* slate-400 */
+}

@@ -54,7 +54,6 @@ export default function App() {
         steps={steps}
         currentStep={currentStep}
         stepIndex={stepIndex}
-        totalSteps={totalSteps}
         language={language}
       />
       <BottomControls

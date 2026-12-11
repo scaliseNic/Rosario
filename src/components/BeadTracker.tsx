@@ -1,54 +1,93 @@
-import type { RosaryStep } from '../data/rosarySequence';
+import type { RosaryStep, StepKind } from '../data/rosarySequence';
 import type { Language } from '../hooks/useRosarySession';
 
 interface BeadTrackerProps {
   currentStep: RosaryStep;
   stepIndex: number;
-  totalSteps: number;
-  language: Language;
   steps: RosaryStep[];
+  language: Language;
 }
 
-const labels: Record<Language, { step: string; of: string }> = {
-  en: { step: 'Step', of: 'of' },
-  es: { step: 'Paso', of: 'de' },
+/** Short localized label shown instead of beads on non-Hail-Mary steps. */
+const stepLabels: Record<Language, Partial<Record<StepKind, string>>> = {
+  en: {
+    'sign-of-the-cross': 'Opening Prayers',
+    'apostles-creed': 'Opening Prayers',
+    'our-father': 'Our Father',
+    'glory-be': 'Glory Be',
+    'fatima-prayer': 'Fatima Prayer',
+    'mystery-intro': 'Mystery',
+    'hail-holy-queen': 'Closing Prayers',
+    'closing-prayer': 'Closing Prayers',
+  },
+  es: {
+    'sign-of-the-cross': 'Oraciones Iniciales',
+    'apostles-creed': 'Oraciones Iniciales',
+    'our-father': 'Padre Nuestro',
+    'glory-be': 'Gloria',
+    'fatima-prayer': 'Oración de Fátima',
+    'mystery-intro': 'Misterio',
+    'hail-holy-queen': 'Oraciones Finales',
+    'closing-prayer': 'Oraciones Finales',
+  },
 };
 
-/**
- * Number of bead dots to show for a step.
- * - Hail Mary steps inside a decade: 10 dots (one per bead of the decade)
- * - Opening Hail Mary steps (Faith, Hope, Charity): 1 dot each, matching
- *   the three beads they are prayed on
- * - Other steps: no dots
- */
-function getBeadCount(step: RosaryStep, stepIndex: number, steps: RosaryStep[]): number {
-  if (step.kind !== 'hail-mary') return 0;
-  // Opening Hail Marys have no mystery-intro before them; decade Hail Marys
-  // always follow one.
-  const isDecadeHailMary = steps.some(
-    (s, i) => i < stepIndex && s.kind === 'mystery-intro',
-  );
-  return isDecadeHailMary ? 10 : 1;
+const beadAria: Record<Language, (current: number, total: number) => string> = {
+  en: (current, total) => `Bead ${current} of ${total}`,
+  es: (current, total) => `Cuenta ${current} de ${total}`,
+};
+
+interface BeadGroup {
+  total: number;
+  /** 1-based index of the bead currently being prayed. */
+  current: number;
 }
 
-export function BeadTracker({ currentStep, stepIndex, totalSteps, language, steps }: BeadTrackerProps) {
-  const t = labels[language];
-  const beadCount = getBeadCount(currentStep, stepIndex, steps);
+/**
+ * Hail Mary steps are prayed on beads: the three opening beads for Faith,
+ * Hope, and Charity, then ten beads per decade. Decade Hail Marys carry a
+ * mysteryNumber; the opening three do not. Only the contiguous Hail Mary
+ * beads of the current group are counted, so each decade starts fresh.
+ */
+function getBeadGroup(step: RosaryStep, stepIndex: number, steps: RosaryStep[]): BeadGroup | null {
+  if (step.kind !== 'hail-mary') return null;
+  const isDecade = step.mysteryNumber !== undefined;
+  const total = isDecade ? 10 : 3;
+  let current = 1;
+  for (let i = stepIndex - 1; i >= 0; i--) {
+    const s = steps[i];
+    if (s.kind !== 'hail-mary') break;
+    if ((s.mysteryNumber !== undefined) !== isDecade) break;
+    if (isDecade && s.mysteryNumber !== step.mysteryNumber) break;
+    current++;
+  }
+  return { total, current: Math.min(current, total) };
+}
+
+export function BeadTracker({ currentStep, stepIndex, steps, language }: BeadTrackerProps) {
+  const group = getBeadGroup(currentStep, stepIndex, steps);
 
   return (
-    <div className="flex items-center justify-between px-4 py-2 bg-surface border-t border-border">
-      <span className="text-sm text-text-secondary">
-        {t.step} {stepIndex + 1} {t.of} {totalSteps}
-      </span>
-      {beadCount > 0 && (
-        <div className="flex items-center gap-1.5" aria-hidden="true">
-          {Array.from({ length: beadCount }, (_, i) => (
+    <div className="flex items-center justify-center px-4 py-3 bg-surface border-t border-border min-h-[3.5rem]">
+      {group ? (
+        <div
+          className={`flex items-center ${group.total === 3 ? 'gap-4' : 'gap-1.5'}`}
+          role="img"
+          aria-label={beadAria[language](group.current, group.total)}
+        >
+          {Array.from({ length: group.total }, (_, i) => (
             <span
               key={i}
-              className="w-2 h-2 rounded-full bg-accent opacity-60"
+              className={`rounded-full ${
+                group.total === 3 ? 'w-10 h-10' : 'w-6 h-6'
+              } ${i < group.current ? 'bg-accent' : 'border-2 border-accent/40'}`}
             />
           ))}
         </div>
+      ) : (
+        <span className="text-base font-medium text-text-secondary">
+          {stepLabels[language][currentStep.kind] ?? ''}
+        </span>
       )}
     </div>
   );

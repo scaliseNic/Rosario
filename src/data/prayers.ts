@@ -180,8 +180,8 @@ export const mysterySets: MysterySet[] = [
           es: 'El Ángel Gabriel anuncia a la Virgen María que será la Madre de Dios.',
         },
         fruit: {
-          en: 'Fruit: Deep humility and grace to say yes to God.',
-          es: 'Fruto: Profunda humildad y gracia para decir sí a Dios.',
+          en: 'Deep humility and grace to say yes to God.',
+          es: 'Profunda humildad y gracia para decir sí a Dios.',
         },
       },
       {
@@ -195,8 +195,8 @@ export const mysterySets: MysterySet[] = [
           es: 'María visita a su prima Isabel, llevando a Jesús en su vientre.',
         },
         fruit: {
-          en: 'Fruit: Love and service to neighbor.',
-          es: 'Fruto: Amor y servicio al prójimo.',
+          en: 'Love and service to neighbor.',
+          es: 'Amor y servicio al prójimo.',
         },
       },
       {
@@ -210,8 +210,8 @@ export const mysterySets: MysterySet[] = [
           es: 'Jesús nace en un humilde establo en Belén.',
         },
         fruit: {
-          en: 'Fruit: Detachment from worldly wealth and poverty of spirit.',
-          es: 'Fruto: Desapego de las riquezas mundanas y pobreza de espíritu.',
+          en: 'Detachment from worldly wealth and poverty of spirit.',
+          es: 'Desapego de las riquezas mundanas y pobreza de espíritu.',
         },
       },
       {
@@ -225,8 +225,8 @@ export const mysterySets: MysterySet[] = [
           es: 'María y José presentan a Jesús en el Templo de Jerusalén.',
         },
         fruit: {
-          en: 'Fruit: Obedience to God and purity of heart.',
-          es: 'Fruto: Obediencia a Dios y pureza de corazón.',
+          en: 'Obedience to God and purity of heart.',
+          es: 'Obediencia a Dios y pureza de corazón.',
         },
       },
       {
@@ -240,8 +240,8 @@ export const mysterySets: MysterySet[] = [
           es: 'Después de tres días, María y José encuentran a Jesús en el Templo, escuchando y respondiendo a los maestros.',
         },
         fruit: {
-          en: 'Fruit: Seeking God in all things and finding Him in prayer.',
-          es: 'Fruto: Buscar a Dios en todas las cosas y encontrarlo en la oración.',
+          en: 'Seeking God in all things and finding Him in prayer.',
+          es: 'Buscar a Dios en todas las cosas y encontrarlo en la oración.',
         },
       },
     ],
@@ -265,8 +265,8 @@ export const mysterySets: MysterySet[] = [
           es: 'Jesús reza en el Huerto de Getsemaní, sudando gotas de sangre.',
         },
         fruit: {
-          en: 'Fruit: Sorrow for sin and contrition of heart.',
-          es: 'Fruto: Dolor por los pecados y contrición de corazón.',
+          en: 'Sorrow for sin and contrition of heart.',
+          es: 'Dolor por los pecados y contrición de corazón.',
         },
       },
       {
@@ -280,8 +280,8 @@ export const mysterySets: MysterySet[] = [
           es: 'Jesús es cruelmente flagelado, atado a una columna.',
         },
         fruit: {
-          en: 'Fruit: Purity and mortification of the senses.',
-          es: 'Fruto: Pureza y mortificación de los sentidos.',
+          en: 'Purity and mortification of the senses.',
+          es: 'Pureza y mortificación de los sentidos.',
         },
       },
       {
@@ -295,8 +295,8 @@ export const mysterySets: MysterySet[] = [
           es: 'Los soldados coronan a Jesús con espinas y se burlan de Él como Rey de los Judíos.',
         },
         fruit: {
-          en: 'Fruit: Patience in mockery and pride.',
-          es: 'Fruto: Paciencia en las burlas y el orgullo.',
+          en: 'Patience in mockery and pride.',
+          es: 'Paciencia en las burlas y el orgullo.',
         },
       },
       {
@@ -310,8 +310,8 @@ export const mysterySets: MysterySet[] = [
           es: 'Jesús carga la pesada cruz hasta el Calvario, cayendo tres veces.',
         },
         fruit: {
-          en: 'Fruit: Bearing daily crosses with patience.',
-          es: 'Fruto: Llevar las cruces diarias con paciencia.',
+          en: 'Bearing daily crosses with patience.',
+          es: 'Llevar las cruces diarias con paciencia.',
         },
       },
       {
@@ -325,8 +325,8 @@ export const mysterySets: MysterySet[] = [
           es: 'Jesús es crucificado entre dos ladrones y muere por nuestros pecados.',
         },
         fruit: {
-          en: 'Fruit: Final perseverance and devotion to the Passion.',
-          es: 'Fruto: Perseverancia final y devoción a la Pasión.',
+          en: 'Final perseverance and devotion to the Passion.',
+          es: 'Perseverancia final y devoción a la Pasión.',
         },
       },
     ],
@@ -350,8 +350,8 @@ export const mysterySets: MysterySet[] = [
           es: 'Jesús resucita de entre los muertos al tercer día, venciendo al pecado y a la muerte.',
         },
         fruit: {
-          en: 'Fruit: Living faith and hope in eternal life.',
-          es: 'Fruto: Fe viva y esperanza en la vida eterna.',
+          en: 'Living faith and hope in eternal life.',
+          es: 'Fe viva y esperanza en la vida eterna.',
         },
       },
       {
@@ -365,8 +365,8 @@ export const mysterySets: MysterySet[] = [
           es: 'Jesús asciende al cielo en presencia de sus apóstoles.',
         },
         fruit: {
-          en: 'Fruit: Desire for heavenly things.',
-          es: 'Fruto: Deseo de las cosas del cielo.',
+          en: 'Desire for heavenly things.',
+          es: 'Deseo de las cosas del cielo.',
         },
       },
       {
@@ -380,8 +380,8 @@ export const mysterySets: MysterySet[] = [
           es: 'El Espíritu Santo desciende sobre los apóstoles en el Aposento Alto.',
         },
         fruit: {
-          en: 'Fruit: The gift of wisdom and courage to profess the faith.',
-          es: 'Fruto: El don de sabiduría y valor para profesar la fe.',
+          en: 'The gift of wisdom and courage to profess the faith.',
+          es: 'El don de sabiduría y valor para profesar la fe.',
         },
       },
       {
@@ -395,8 +395,8 @@ export const mysterySets: MysterySet[] = [
           es: 'María es asumida en gloria al cielo en cuerpo y alma.',
         },
         fruit: {
-          en: 'Fruit: Grace for a holy death and devotion to Mary.',
-          es: 'Fruto: Gracia para una muerte santa y devoción a María.',
+          en: 'Grace for a holy death and devotion to Mary.',
+          es: 'Gracia para una muerte santa y devoción a María.',
         },
       },
       {
@@ -410,8 +410,8 @@ export const mysterySets: MysterySet[] = [
           es: 'María es coronada Reina del cielo y de la tierra.',
         },
         fruit: {
-          en: 'Fruit: Final perseverance and trust in Mary\'s intercession.',
-          es: 'Fruto: Perseverancia final y confianza en la intercesión de María.',
+          en: 'Final perseverance and trust in Mary\'s intercession.',
+          es: 'Perseverancia final y confianza en la intercesión de María.',
         },
       },
     ],
@@ -435,8 +435,8 @@ export const mysterySets: MysterySet[] = [
           es: 'Jesús es bautizado por Juan en el Jordán; el Padre lo declara su Hijo amado.',
         },
         fruit: {
-          en: 'Fruit: Openness to our own baptism and living as children of light.',
-          es: 'Fruto: Apertura a nuestro propio bautismo y vivir como hijos de la luz.',
+          en: 'Openness to our own baptism and living as children of light.',
+          es: 'Apertura a nuestro propio bautismo y vivir como hijos de la luz.',
         },
       },
       {
@@ -450,8 +450,8 @@ export const mysterySets: MysterySet[] = [
           es: 'A petición de María, Jesús realiza su primer milagro, convirtiendo el agua en vino.',
         },
         fruit: {
-          en: 'Fruit: Honor and trust in Mary, and hearing the word of Jesus.',
-          es: 'Fruto: Honra y confianza en María, y escuchar la palabra de Jesús.',
+          en: 'Honor and trust in Mary, and hearing the word of Jesus.',
+          es: 'Honra y confianza en María, y escuchar la palabra de Jesús.',
         },
       },
       {
@@ -465,8 +465,8 @@ export const mysterySets: MysterySet[] = [
           es: 'Jesús proclama el Reino de Dios y llama a todos a la conversión.',
         },
         fruit: {
-          en: 'Fruit: Conversion of heart and repentance from sin.',
-          es: 'Fruto: Conversión del corazón y arrepentimiento de los pecados.',
+          en: 'Conversion of heart and repentance from sin.',
+          es: 'Conversión del corazón y arrepentimiento de los pecados.',
         },
       },
       {
@@ -480,8 +480,8 @@ export const mysterySets: MysterySet[] = [
           es: 'Jesús se transfigura en el Monte Tabor, su rostro resplandece como el sol.',
         },
         fruit: {
-          en: 'Fruit: Desire for heaven and the transfiguration of our bodies.',
-          es: 'Fruto: Deseo del cielo y la transfiguración de nuestros cuerpos.',
+          en: 'Desire for heaven and the transfiguration of our bodies.',
+          es: 'Deseo del cielo y la transfiguración de nuestros cuerpos.',
         },
       },
       {
@@ -495,8 +495,8 @@ export const mysterySets: MysterySet[] = [
           es: 'En la Última Cena, Jesús se da como alimento bajo las especies del pan y del vino.',
         },
         fruit: {
-          en: 'Fruit: Eucharistic adoration and love for Holy Communion.',
-          es: 'Fruto: Adoración eucarística y amor por la Sagrada Comunión.',
+          en: 'Eucharistic adoration and love for Holy Communion.',
+          es: 'Adoración eucarística y amor por la Sagrada Comunión.',
         },
       },
     ],
