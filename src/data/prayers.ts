@@ -70,6 +70,41 @@ export const hailMary: PrayerText = {
   },
 };
 
+// The three opening Hail Marys, prayed on the three beads before the first
+// decade, traditionally for an increase of Faith, Hope, and Charity.
+export const hailMaryFaith: PrayerText = {
+  title: {
+    en: 'Hail Mary — Faith (1 of 3)',
+    es: 'Ave María — Fe (1 de 3)',
+  },
+  body: {
+    en: `Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.`,
+    es: `Dios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.`,
+  },
+};
+
+export const hailMaryHope: PrayerText = {
+  title: {
+    en: 'Hail Mary — Hope (2 of 3)',
+    es: 'Ave María — Esperanza (2 de 3)',
+  },
+  body: {
+    en: `Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.`,
+    es: `Dios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.`,
+  },
+};
+
+export const hailMaryCharity: PrayerText = {
+  title: {
+    en: 'Hail Mary — Charity (3 of 3)',
+    es: 'Ave María — Caridad (3 de 3)',
+  },
+  body: {
+    en: `Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.`,
+    es: `Dios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.`,
+  },
+};
+
 export const gloryBe: PrayerText = {
   title: {
     en: 'Glory Be',

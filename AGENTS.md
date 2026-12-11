@@ -14,7 +14,7 @@ A mobile-first, 100% client-side Progressive Web App (PWA) for praying the Catho
 ## Architecture \& Conventions
 
 * `src/data/prayers.ts`: Complete bilingual (`en` and `es`) prayer texts and all 20 Mysteries (Joyful, Sorrowful, Glorious, Luminous) with titles, short meditations, and spiritual fruits.
-* `src/data/rosarySequence.ts`: Pure deterministic function generating the full ordered 61-step prayer sequence for a selected Mystery set.
+* `src/data/rosarySequence.ts`: Pure deterministic function generating the full ordered prayer sequence for a selected Mystery set.
 * `src/hooks/useRosarySession.ts`: Manages current step index, selected Mystery set (defaulting to today's day of week), language (`en` | `es`), font size, and `localStorage` session recovery.
 * `src/components/`: Small, focused UI components (`TopBar`, `MysteryHeader`, `PrayerCard`, `BeadTracker`, `BottomControls`).
 

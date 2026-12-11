@@ -3,6 +3,9 @@ import {
   apostlesCreed,
   ourFather,
   hailMary,
+  hailMaryFaith,
+  hailMaryHope,
+  hailMaryCharity,
   gloryBe,
   fatimaPrayer,
   hailHolyQueen,
@@ -30,7 +33,6 @@ export interface RosaryStep {
   title: PrayerText['title'];
   body: PrayerText['body'];
   mysteryNumber?: number;
-  beadCount?: number;
 }
 
 const HAIL_MARY_COUNT = 10;
@@ -57,7 +59,6 @@ function buildDecadeSteps(
       title: hailMary.title,
       body: hailMary.body,
       mysteryNumber,
-      beadCount: i + 1,
     });
   }
 
@@ -106,12 +107,16 @@ export function buildRosarySequence(mysterySetId: MysterySetId): RosaryStep[] {
     body: ourFather.body,
   });
 
-  steps.push({
-    index: 0,
-    kind: 'hail-mary',
-    title: hailMary.title,
-    body: hailMary.body,
-  });
+  // Three opening Hail Marys on the three beads, for Faith, Hope, and Charity
+  const openingHailMarys = [hailMaryFaith, hailMaryHope, hailMaryCharity];
+  for (const prayer of openingHailMarys) {
+    steps.push({
+      index: 0,
+      kind: 'hail-mary',
+      title: prayer.title,
+      body: prayer.body,
+    });
+  }
 
   steps.push({
     index: 0,
@@ -157,5 +162,6 @@ export function buildRosarySequence(mysterySetId: MysterySetId): RosaryStep[] {
   return steps.map((step, i) => ({ ...step, index: i }));
 }
 
-// 6 opening prayers + 5 decades x 13 steps + 2 closing prayers = 73.
-export const TOTAL_STEPS = 73;
+// 8 opening prayers (Sign of the Cross, Creed, Our Father, 3x Hail Mary,
+// Glory Be, Fatima Prayer) + 5 decades x 13 steps + 2 closing prayers = 75.
+export const TOTAL_STEPS = 75;

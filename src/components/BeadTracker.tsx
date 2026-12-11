@@ -16,18 +16,19 @@ const labels: Record<Language, { step: string; of: string }> = {
 
 /**
  * Number of bead dots to show for a step.
- * - Hail Mary steps inside a decade: 10 dots
- * - Opening Hail Marys (before first decade): 3 dots
+ * - Hail Mary steps inside a decade: 10 dots (one per bead of the decade)
+ * - Opening Hail Mary steps (Faith, Hope, Charity): 1 dot each, matching
+ *   the three beads they are prayed on
  * - Other steps: no dots
  */
 function getBeadCount(step: RosaryStep, stepIndex: number, steps: RosaryStep[]): number {
   if (step.kind !== 'hail-mary') return 0;
-  // The opening Hail Mary (after Sign of Cross, Creed, Our Father) has no
-  // mystery-intro before it; decade Hail Marys always follow one.
+  // Opening Hail Marys have no mystery-intro before them; decade Hail Marys
+  // always follow one.
   const isDecadeHailMary = steps.some(
     (s, i) => i < stepIndex && s.kind === 'mystery-intro',
   );
-  return isDecadeHailMary ? 10 : 3;
+  return isDecadeHailMary ? 10 : 1;
 }
 
 export function BeadTracker({ currentStep, stepIndex, totalSteps, language, steps }: BeadTrackerProps) {
