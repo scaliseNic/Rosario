@@ -33,7 +33,7 @@ export const signOfTheCross: PrayerText = {
   },
   body: {
     en: 'In the name of the Father, and of the Son, and of the Holy Spirit. Amen.',
-    es: 'En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.',
+    es: 'En el nombre del Padre, del Hijo y del Espíritu Santo. Amén.',
   },
 };
 
@@ -112,7 +112,7 @@ export const gloryBe: PrayerText = {
   },
   body: {
     en: `Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen.`,
-    es: `Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.`,
+    es: `Gloria al Padre, al Hijo y al Espíritu Santo. Como era en un principio, ahora y siempre, por los siglos de los siglos. Amén.`,
   },
 };
 
@@ -123,7 +123,7 @@ export const fatimaPrayer: PrayerText = {
   },
   body: {
     en: `O my Jesus, forgive us our sins, save us from the fire of hell, and lead all souls to heaven, especially those most in need of thy mercy. Amen.`,
-    es: `Oh mi Jesús, perdónanos nuestros pecados, líbranos del fuego del infierno, y lleva al cielo a todas las almas, especialmente a las más necesitadas de tu misericordia. Amén.`,
+    es: `Oh Jesús mío, perdona nuestras culpas, presérvanos del fuego del infierno, lleva al cielo a todas las almas y socorre especialmente a las más necesitadas de tu misericordia. Amén.`,
   },
 };
 
