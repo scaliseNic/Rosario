@@ -15,10 +15,30 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+html,
+body,
+#root {
+  height: 100%;
+  /* Page background follows the active theme so no default white can
+   * show through on overscroll or below the fixed-height app shell. */
+  background-color: rgb(var(--color-page));
+  overscroll-behavior: none;
+}
+
 body {
   margin: 0;
   min-width: 320px;
-  min-height: 100vh;
+}
+
+/*
+ * Full dynamic viewport height with a 100vh fallback for older mobile
+ * browsers. Native CSS cascade: browsers without dvh support ignore the
+ * second declaration. (Tailwind's h-screen + h-dvh combo does NOT work —
+ * it emits .h-screen after .h-dvh, so 100vh would always win.)
+ */
+.h-app {
+  height: 100vh;
+  height: 100dvh;
 }
 
 /*
@@ -36,6 +56,7 @@ body {
   --color-text-secondary: 100 116 139; /* slate-500 */
   --color-warning: 220 38 38; /* red-600 */
   --color-warning-text: 255 255 255;
+  --color-page: 248 250 252; /* slate-50 */
 }
 
 .dark {
@@ -48,6 +69,7 @@ body {
   --color-text-secondary: 148 163 184; /* slate-400 */
   --color-warning: 239 68 68; /* red-500 */
   --color-warning-text: 255 255 255;
+  --color-page: 15 23 42; /* slate-900 */
 }
 
 /* Bottom padding that respects the Android/iOS gesture navigation area. */

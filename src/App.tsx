@@ -29,6 +29,12 @@ export default function App() {
 
   const [completed, setCompleted] = useState(false);
 
+  // Mirror the theme onto <html> so the page background (html/body/#root)
+  // always matches the app theme — no white flash or overscroll bleed.
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }, [theme]);
+
   // Keep the screen awake while praying.
   useWakeLock(!completed);
 
@@ -45,11 +51,7 @@ export default function App() {
   };
 
   return (
-    <div
-      className={`flex flex-col h-[100dvh] overflow-hidden ${
-        theme === 'dark' ? 'dark' : ''
-      }`}
-    >
+    <div className="flex flex-col h-app overflow-hidden">
       <TopBar
         language={language}
         onToggleLanguage={toggleLanguage}

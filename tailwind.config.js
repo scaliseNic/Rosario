@@ -14,6 +14,7 @@ export default {
         'text-secondary': 'rgb(var(--color-text-secondary) / <alpha-value>)',
         warning: 'rgb(var(--color-warning) / <alpha-value>)',
         'warning-text': 'rgb(var(--color-warning-text) / <alpha-value>)',
+        page: 'rgb(var(--color-page) / <alpha-value>)',
       },
     },
   },
