@@ -34,6 +34,8 @@ body {
   --color-border: 226 232 240; /* slate-200 */
   --color-text-primary: 15 23 42; /* slate-900 */
   --color-text-secondary: 100 116 139; /* slate-500 */
+  --color-warning: 220 38 38; /* red-600 */
+  --color-warning-text: 255 255 255;
 }
 
 .dark {
@@ -44,4 +46,11 @@ body {
   --color-border: 51 65 85; /* slate-700 */
   --color-text-primary: 241 245 249; /* slate-100 */
   --color-text-secondary: 148 163 184; /* slate-400 */
+  --color-warning: 239 68 68; /* red-500 */
+  --color-warning-text: 255 255 255;
+}
+
+/* Bottom padding that respects the Android/iOS gesture navigation area. */
+.pb-safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }

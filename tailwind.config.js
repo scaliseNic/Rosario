@@ -12,6 +12,8 @@ export default {
         border: 'rgb(var(--color-border) / <alpha-value>)',
         'text-primary': 'rgb(var(--color-text-primary) / <alpha-value>)',
         'text-secondary': 'rgb(var(--color-text-secondary) / <alpha-value>)',
+        warning: 'rgb(var(--color-warning) / <alpha-value>)',
+        'warning-text': 'rgb(var(--color-warning-text) / <alpha-value>)',
       },
     },
   },

@@ -3,17 +3,18 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  base: '/Rosario/',
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Rosary / Rosario',
-        short_name: 'Rosary',
+        name: 'Rosario',
+        short_name: 'Rosario',
         description: 'A mobile-first PWA for praying the Catholic Rosary in English and Spanish',
-        theme_color: '#1e3a8a',
-        background_color: '#ffffff',
+        theme_color: '#0F172A',
+        background_color: '#0F172A',
         display: 'standalone',
         orientation: 'portrait',
         scope: '/',

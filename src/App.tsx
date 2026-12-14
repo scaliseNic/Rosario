@@ -1,9 +1,12 @@
+import { useEffect, useState } from 'react';
 import { useRosarySession } from './hooks/useRosarySession';
+import { useWakeLock } from './hooks/useWakeLock';
 import { TopBar } from './components/TopBar';
 import { MysteryHeader } from './components/MysteryHeader';
 import { PrayerCard } from './components/PrayerCard';
 import { BeadTracker } from './components/BeadTracker';
 import { BottomControls } from './components/BottomControls';
+import { CompletionScreen } from './components/CompletionScreen';
 
 export default function App() {
   const {
@@ -24,6 +27,23 @@ export default function App() {
     toggleTheme,
   } = useRosarySession();
 
+  const [completed, setCompleted] = useState(false);
+
+  // Keep the screen awake while praying.
+  useWakeLock(!completed);
+
+  // Leaving the final step (via Reset or a mystery change) hides the screen.
+  useEffect(() => {
+    if (stepIndex !== totalSteps - 1 && completed) setCompleted(false);
+  }, [stepIndex, totalSteps, completed]);
+
+  const isLastStep = stepIndex === totalSteps - 1;
+
+  const handleRestart = () => {
+    setCompleted(false);
+    reset();
+  };
+
   return (
     <div
       className={`flex flex-col h-[100dvh] overflow-hidden ${
@@ -39,31 +59,38 @@ export default function App() {
         onToggleTheme={toggleTheme}
         mysterySetId={mysterySetId}
         onSelectMysterySet={setMysterySet}
+        onReset={handleRestart}
       />
-      <MysteryHeader
-        mysterySetId={mysterySetId}
-        currentStep={currentStep}
-        language={language}
-      />
-      <PrayerCard
-        currentStep={currentStep}
-        language={language}
-        fontSize={fontSize}
-      />
-      <BeadTracker
-        steps={steps}
-        currentStep={currentStep}
-        stepIndex={stepIndex}
-        language={language}
-      />
-      <BottomControls
-        onPrev={prev}
-        onNext={next}
-        onReset={reset}
-        isFirstStep={stepIndex === 0}
-        isLastStep={stepIndex === totalSteps - 1}
-        language={language}
-      />
+      {completed ? (
+        <CompletionScreen language={language} onRestart={handleRestart} />
+      ) : (
+        <>
+          <MysteryHeader
+            mysterySetId={mysterySetId}
+            currentStep={currentStep}
+            language={language}
+          />
+          <PrayerCard
+            currentStep={currentStep}
+            language={language}
+            fontSize={fontSize}
+          />
+          <BeadTracker
+            steps={steps}
+            currentStep={currentStep}
+            stepIndex={stepIndex}
+            language={language}
+          />
+          <BottomControls
+            onPrev={prev}
+            onNext={next}
+            onFinish={() => setCompleted(true)}
+            isFirstStep={stepIndex === 0}
+            isLastStep={isLastStep}
+            language={language}
+          />
+        </>
+      )}
     </div>
   );
 }
